@@ -135,7 +135,7 @@ function createBookCard(book, parent) {
     parent.insertBefore(bookCard, parent.firstChild);
   } else {
     // Used in browsers without template support
-    // Approximately 0.22% of users globally, worth :))
+    // Approximately 2.6% of users globally, worth :))
     const bookCard = document.createElement("div");
     bookCard.id = book.id;
     bookCard.classList.add("book-card");
