@@ -1,24 +1,3 @@
-// Initial Library
-const myLibrary = [];
-
-myLibrary.push(
-  new Book(
-    "Soft Skills: The Software Developer's Life Manual",
-    "John Sonmez",
-    502,
-    true,
-  ),
-);
-myLibrary.push(new Book("Raising Kanye", "Donda West", 266, true));
-myLibrary.push(new Book("The War of Art", "Steven Pressfield", 190, true));
-myLibrary.push(
-  new Book("Epistulae Morales ad Lucilium", "Lucius Annaeus Seneca", 607, true),
-);
-myLibrary.push(new Book("Meditations", "Marcus Aurelius", 208, false));
-myLibrary.push(
-  new Book("Beyond Good and Evil", "Friedrich Nietzsche", 253, false),
-);
-
 // Elements
 const libraryDisplay = document.querySelector("#library");
 const newBookModal = document.querySelector("#newBookModal");
@@ -44,34 +23,55 @@ removeToggleBtn.addEventListener("click", () => {
   }
 });
 
-function Book(title, author, pages, isRead) {
-  if (!new.target) {
-    throw Error("The 'new' operator must be used to call the constructor");
+// Classes
+class Book {
+  constructor(title, author, pages, isRead) {
+    this.id = `id-${crypto.randomUUID()}`;
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.isRead = isRead;
   }
-  this.id = `id-${crypto.randomUUID()}`; // Id prefix to be used as selector later
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.isRead = isRead;
+
+  toggleRead() {
+    if (!this.checkEl) {
+      const bookEl = document.getElementById(this.id);
+      this.checkEl = bookEl.querySelector("input[type=checkbox]");
+    }
+    this.isRead = this.checkEl.checked;
+  }
+
+  removeBook() {
+    if (window.confirm(`Are you sure you want to remove ${this.title}`)) {
+      const i = myLibrary.findIndex((obj) => obj.id === this.id);
+      myLibrary.splice(i, 1);
+
+      const bookEl = document.getElementById(this.id);
+      bookEl.remove();
+    }
+  }
 }
 
-Book.prototype.toggleRead = function () {
-  if (!this.checkEl) {
-    const bookEl = document.getElementById(this.id);
-    this.checkEl = bookEl.querySelector("input[type=checkbox]");
-  }
-  this.isRead = this.checkEl.checked;
-};
+// Initial Library
+const myLibrary = [];
 
-Book.prototype.removeBook = function () {
-  if (window.confirm(`Are you sure you want to remove ${this.title}`)) {
-    const i = myLibrary.findIndex((obj) => obj.id === this.id);
-    myLibrary.splice(i, 1);
-
-    const bookEl = document.getElementById(this.id);
-    bookEl.remove();
-  }
-};
+myLibrary.push(
+  new Book(
+    "Soft Skills: The Software Developer's Life Manual",
+    "John Sonmez",
+    502,
+    true,
+  ),
+);
+myLibrary.push(new Book("Raising Kanye", "Donda West", 266, true));
+myLibrary.push(new Book("The War of Art", "Steven Pressfield", 190, true));
+myLibrary.push(
+  new Book("Epistulae Morales ad Lucilium", "Lucius Annaeus Seneca", 607, true),
+);
+myLibrary.push(new Book("Meditations", "Marcus Aurelius", 208, false));
+myLibrary.push(
+  new Book("Beyond Good and Evil", "Friedrich Nietzsche", 253, false),
+);
 
 function addBook(event) {
   event.preventDefault();
